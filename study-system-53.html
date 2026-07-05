@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 53 - Taking Risks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Lato:wght@400;700;900&display=swap');
+  :root { --blue: #1a4fa0; --orange: #e8630a; --green: #1a7a3c; --light-blue: #e8f0fb; --border: #e0e4ea; --bg: #f0f2f5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: #222; }
+  .header { background: var(--blue); color: white; padding: 20px 24px 16px; }
+  .header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .unit-badge { background: var(--orange); color: white; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 20px; }
+  .header h1 { font-size: 20px; font-weight: 900; }
+  .header-sub { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+  .header-bar { height: 4px; background: var(--orange); }
+  .steps-nav { background: white; border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; }
+  .step-btn { flex: 1; min-width: 80px; padding: 12px 8px; border: none; background: none; font-family: 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 700; color: #888; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .step-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .step-btn:hover { background: var(--light-blue); }
+  .step-content { display: none; max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+  .step-content.active { display: block; }
+  .listen-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 28px 24px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .listen-icon { font-size: 48px; margin-bottom: 12px; }
+  .listen-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .listen-sub { font-size: 13px; color: #888; margin-bottom: 20px; }
+  audio { width: 100%; margin-top: 8px; }
+  .para-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .para-num { display: inline-block; background: var(--blue); color: white; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 12px; padding: 2px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .para-en { font-family: 'Lato', sans-serif; font-size: 15px; line-height: 1.9; color: #1a1a1a; margin-bottom: 14px; }
+  .para-ja { font-size: 13px; line-height: 1.8; color: #555; background: var(--light-blue); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .vocab-box { margin-bottom: 12px; }
+  .vocab-title { font-size: 11px; font-weight: 700; color: #888; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .vocab-item { font-size: 13px; padding: 4px 0; border-bottom: 1px solid #f0f0f0; }
+  .vocab-item:last-child { border-bottom: none; }
+  .vocab-en { font-family: 'Lato', sans-serif; font-weight: 700; color: var(--blue); }
+  .idiom-box { background: #fff8f0; border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 12px; }
+  .idiom-title { font-size: 11px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  .idiom-item { font-size: 13px; color: #333; margin-bottom: 2px; }
+  .grammar-box { background: #f0f7f0; border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 12px; }
+  .grammar-title { font-size: 11px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+  .grammar-item { font-size: 13px; color: #333; }
+  .check-q { background: #f8f8f8; border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+  .check-q-title { font-weight: 700; font-size: 12px; color: #555; margin-bottom: 6px; }
+  details summary { cursor: pointer; color: var(--blue); font-size: 12px; font-weight: 700; margin-top: 6px; }
+  details p { margin-top: 6px; font-size: 13px; color: #333; }
+  .quiz-header { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 20px 24px; margin-bottom: 16px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .quiz-header h2 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+  .quiz-header p { font-size: 13px; color: #888; }
+  .quiz-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 20px 24px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .quiz-q { font-size: 14px; font-weight: 700; margin-bottom: 14px; line-height: 1.6; }
+  .quiz-num { color: var(--blue); font-family: 'Lato', sans-serif; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { text-align: left; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; background: white; font-family: 'Noto Sans JP', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .opt-btn:hover { border-color: var(--blue); background: var(--light-blue); }
+  .opt-btn.correct { border-color: var(--green); background: #e8f5ee; color: var(--green); font-weight: 700; }
+  .opt-btn.wrong { border-color: #c0392b; background: #fdf0ee; color: #c0392b; }
+  .opt-btn.disabled { pointer-events: none; }
+  .feedback { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 6px; display: none; }
+  .feedback.correct { background: #e8f5ee; color: var(--green); display: block; }
+  .feedback.wrong { background: #fdf0ee; color: #c0392b; display: block; }
+  .quiz-result { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 28px 24px; text-align: center; display: none; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .result-score { font-family: 'Lato', sans-serif; font-size: 48px; font-weight: 900; color: var(--blue); }
+  .result-msg { font-size: 15px; font-weight: 700; margin: 8px 0 16px; }
+  .retry-btn { background: var(--orange); color: white; border: none; border-radius: 8px; padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; }
+  .fc-header { text-align: center; margin-bottom: 20px; }
+  .fc-header h2 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+  .fc-header p { font-size: 13px; color: #888; }
+  .fc-progress-bar { background: #e0e4ea; border-radius: 4px; height: 6px; margin: 12px 0; }
+  .fc-progress-fill { background: var(--blue); height: 6px; border-radius: 4px; transition: width 0.3s; }
+  .fc-counter { font-size: 13px; color: #888; text-align: center; margin-bottom: 16px; }
+  .flashcard-wrap { perspective: 1000px; margin-bottom: 20px; cursor: pointer; }
+  .flashcard { width: 100%; min-height: 180px; position: relative; transform-style: preserve-3d; transition: transform 0.5s; border-radius: 12px; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; width: 100%; min-height: 180px; backface-visibility: hidden; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); }
+  .card-front { background: var(--blue); color: white; }
+  .card-back { background: white; border: 2px solid var(--blue); transform: rotateY(180deg); }
+  .card-label { font-size: 11px; font-weight: 700; opacity: 0.7; margin-bottom: 8px; letter-spacing: 0.08em; }
+  .card-main { font-family: 'Lato', sans-serif; font-size: 24px; font-weight: 900; text-align: center; }
+  .card-back .card-main { color: var(--blue); font-size: 18px; }
+  .card-sub { font-size: 13px; margin-top: 8px; opacity: 0.85; text-align: center; }
+  .card-back .card-sub { color: #555; }
+  .card-hint { font-size: 12px; opacity: 0.6; margin-top: 12px; }
+  .fc-btns { display: flex; gap: 12px; margin-bottom: 16px; }
+  .fc-btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .fc-btn.wrong { background: #fdf0ee; color: #c0392b; }
+  .fc-btn.correct { background: #e8f5ee; color: var(--green); }
+  .fc-shuffle { display: block; width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: 8px; background: white; font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: #555; cursor: pointer; margin-bottom: 16px; }
+  .fc-complete { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 28px 24px; text-align: center; display: none; }
+  .fc-complete h3 { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+  .fc-complete p { font-size: 14px; color: #555; margin-bottom: 16px; }
+  .fc-restart { background: var(--blue); color: white; border: none; border-radius: 8px; padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; }
+  .placeholder { height: 180px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span class="unit-badge">UNIT 53</span>
+    <div>
+      <h1>Taking Risks</h1>
+      <div class="header-sub">なぜ人はリスクを取るのか</div>
+    </div>
+  </div>
+</div>
+<div class="header-bar"></div>
+
+<div class="steps-nav">
+  <button class="step-btn active" onclick="showStep(1)">Step 1<br>聞く</button>
+  <button class="step-btn" onclick="showStep(2)">Step 2<br>読む</button>
+  <button class="step-btn" onclick="showStep(3)">Step 3<br>クイズ</button>
+  <button class="step-btn" onclick="showStep(4)">Step 4<br>熟語</button>
+</div>
+
+<!-- STEP 1 -->
+<div class="step-content active" id="step1">
+  <div class="listen-card">
+    <div class="listen-icon">🎧</div>
+    <div class="listen-title">まず英文を聞こう</div>
+    <div class="listen-sub">音声を聞いて、全体の内容をつかもう</div>
+    <audio controls src="sokujukure157_eibun53.mp3"></audio>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-content" id="step2">
+
+  <!-- Paragraph 1 -->
+  <div class="para-card">
+    <span class="para-num">Paragraph 1</span>
+    <div class="para-en">
+      Risk-taking refers to taking actions which produce results that cannot be fully predicted. The actions do nothing but increase the chance of danger. In exchange for the excitement, risk-takers can even lose their lives. People have died while skydiving because their parachutes failed to open. Most of us will feel for the victims, although others may not. Risk-takers possibly insist on high-risk behavior because they need more stimulation than others. Engaging in such dangerous activities as skydiving satisfies that need.
+    </div>
+    <div class="para-ja">
+      リスクを取るとは、結果を完全には予測できない行動を取ることを指します。その行動は危険の可能性を高めるばかりです。スリルと引き換えに、リスクを取る人は命を失うことさえあります。スカイダイビング中にパラシュートが開かず亡くなった人もいます。私たちのほとんどは犠牲者に同情するでしょうが、そうでない人もいるかもしれません。リスクを取る人は他の人よりも多くの刺激を必要とするため、危険な行動にこだわるのかもしれません。スカイダイビングのような危険な活動に参加することが、その欲求を満たすのです。
+    </div>
+    <div class="vocab-box">
+      <div class="vocab-title">📝 語句・表現</div>
+      <div class="vocab-item"><span class="vocab-en">risk-taking</span> — リスクを取ること</div>
+      <div class="vocab-item"><span class="vocab-en">refer to ~</span> — 〜を指す、〜に言及する</div>
+      <div class="vocab-item"><span class="vocab-en">predict</span> — 予測する</div>
+      <div class="vocab-item"><span class="vocab-en">parachute</span> — パラシュート</div>
+      <div class="vocab-item"><span class="vocab-en">victim</span> — 犠牲者</div>
+      <div class="vocab-item"><span class="vocab-en">stimulation</span> — 刺激</div>
+      <div class="vocab-item"><span class="vocab-en">skydiving</span> — スカイダイビング</div>
+    </div>
+    <div class="idiom-box">
+      <div class="idiom-title">🔑 重要熟語</div>
+      <div class="idiom-item"><span class="vocab-en">do nothing but ~</span> — 〜するばかりだ；〜してばかりいる</div>
+      <div class="idiom-item"><span class="vocab-en">in exchange for ~</span> — 〜と引き換えに</div>
+      <div class="idiom-item"><span class="vocab-en">feel for ~</span> — 〜に同情する</div>
+      <div class="idiom-item"><span class="vocab-en">insist on ~</span> — 〜にこだわる；〜を主張する</div>
+      <div class="idiom-item"><span class="vocab-en">such A as B</span> — BのようなA</div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">📖 文法ポイント</div>
+      <div class="grammar-item"><strong>Engaging in such dangerous activities as skydiving satisfies that need.</strong><br>動名詞句（Engaging in ...）が主語。「〜することが…を満たす」という構造。</div>
+    </div>
+    <div class="check-q">
+      <div class="check-q-title">🤔 内容確認</div>
+      リスクを取る人が危険な行動にこだわる理由は？
+      <details><summary>答えを見る</summary><p>他の人よりも多くの刺激を必要とするため。</p></details>
+    </div>
+  </div>
+
+  <!-- Paragraph 2 -->
+  <div class="para-card">
+    <span class="para-num">Paragraph 2</span>
+    <div class="para-en">
+      Experts have pointed out that in principle age, genetics and personality are some possible factors that influence risk-taking. Young people tend to think they can get away with risky behavior. However, recent studies that looked into this area produced findings that are opposed to the belief that risk-taking is an inborn tendency. Teenagers who keep company with friends that engage in risky activities are more likely to do so themselves.
+    </div>
+    <div class="para-ja">
+      専門家たちは、原則として年齢・遺伝・性格がリスクを取ることに影響する可能性のある要因であると指摘しています。若者はリスクのある行動をうまくやり過ごせると考える傾向があります。しかし、この分野を調査した最近の研究では、リスクを取ることは生まれつきの傾向であるという通念に反する結果が出ています。危険な活動に参加する友人と付き合っている10代の若者は、自分自身もそうする可能性が高いのです。
+    </div>
+    <div class="vocab-box">
+      <div class="vocab-title">📝 語句・表現</div>
+      <div class="vocab-item"><span class="vocab-en">genetics</span> — 遺伝（的要因）</div>
+      <div class="vocab-item"><span class="vocab-en">personality</span> — 性格</div>
+      <div class="vocab-item"><span class="vocab-en">findings</span> — （研究の）結果、知見</div>
+      <div class="vocab-item"><span class="vocab-en">inborn</span> — 生まれつきの</div>
+      <div class="vocab-item"><span class="vocab-en">tendency</span> — 傾向</div>
+    </div>
+    <div class="idiom-box">
+      <div class="idiom-title">🔑 重要熟語</div>
+      <div class="idiom-item"><span class="vocab-en">in principle</span> — 原則として；理論上は</div>
+      <div class="idiom-item"><span class="vocab-en">get away with ~</span> — 〜をうまくやり過ごす；〜を免れる</div>
+      <div class="idiom-item"><span class="vocab-en">look into ~</span> — 〜を調査する</div>
+      <div class="idiom-item"><span class="vocab-en">be opposed to ~</span> — 〜に反している；〜に反対している</div>
+      <div class="idiom-item"><span class="vocab-en">keep company with ~</span> — 〜と付き合う；〜と交際する</div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">📖 文法ポイント</div>
+      <div class="grammar-item"><strong>findings that are opposed to the belief that risk-taking is an inborn tendency</strong><br>「the belief that ...」のthatは同格。「リスクを取ることは生まれつきだという通念」という意味。</div>
+    </div>
+    <div class="check-q">
+      <div class="check-q-title">🤔 内容確認</div>
+      最近の研究が示す、リスク行動に影響する意外な要因は？
+      <details><summary>答えを見る</summary><p>生まれつきの性質ではなく、危険な活動をする友人との交友関係。</p></details>
+    </div>
+  </div>
+
+  <!-- Paragraph 3 -->
+  <div class="para-card">
+    <span class="para-num">Paragraph 3</span>
+    <div class="para-en">
+      There is an American company in Russia that arranges MiG fighter jet flights for customers. For these customers, it is one day in their lives which they will never forget. Imagine seating yourself in a fighter jet that flies at supersonic speed. Not many people can bring themselves to experience flying at a speed of more than 1,600 kilometers per hour to a height of more than 21 kilometers. Someone who has experienced it said he caught sight of space.
+    </div>
+    <div class="para-ja">
+      ロシアには、顧客のためにMig戦闘機フライトを手配するアメリカの会社があります。これらの顧客にとって、それは生涯忘れられない一日となります。超音速で飛ぶ戦闘機に乗り込む自分を想像してみてください。時速1,600キロメートル以上、高度21キロメートル以上の飛行を体験する気になれる人はそれほど多くありません。それを体験した人は、宇宙が見えたと言っています。
+    </div>
+    <div class="vocab-box">
+      <div class="vocab-title">📝 語句・表現</div>
+      <div class="vocab-item"><span class="vocab-en">arrange</span> — 手配する、用意する</div>
+      <div class="vocab-item"><span class="vocab-en">fighter jet</span> — 戦闘機</div>
+      <div class="vocab-item"><span class="vocab-en">supersonic</span> — 超音速の</div>
+    </div>
+    <div class="idiom-box">
+      <div class="idiom-title">🔑 重要熟語</div>
+      <div class="idiom-item"><span class="vocab-en">bring oneself to ~</span> — 〜する気になる；思い切って〜する</div>
+      <div class="idiom-item"><span class="vocab-en">catch sight of ~</span> — 〜を見かける；〜が目に入る</div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">📖 文法ポイント</div>
+      <div class="grammar-item"><strong>Not many people can bring themselves to experience ...</strong><br>「bring oneself to do」で「思い切って〜する」。notと組み合わせて「〜する気になれる人は多くない」。</div>
+    </div>
+    <div class="check-q">
+      <div class="check-q-title">🤔 内容確認</div>
+      MiG戦闘機フライトを体験した人は何を見たと言っていますか？
+      <details><summary>答えを見る</summary><p>宇宙（space）が見えたと言っている。</p></details>
+    </div>
+  </div>
+
+  <!-- Paragraph 4 -->
+  <div class="para-card">
+    <span class="para-num">Paragraph 4</span>
+    <div class="para-en">
+      While people who take the initiative in doing dangerous things may belong to a small group, most of us take risks every day without realizing it. Which category do you belong to? Are you a risk-taker, or do you try to live a life free from danger? Whichever it is, it is entirely up to you. It is better to experience something once than to hear about it a thousand times.
+    </div>
+    <div class="para-ja">
+      危険なことを率先して行う人は少数派かもしれませんが、私たちのほとんどは毎日気づかないうちにリスクを取っています。あなたはどちらに属しますか？あなたはリスクを取る人ですか、それとも危険のない生活を送ろうとしますか？どちらであれ、それはまったくあなた次第です。百聞は一見に如かず。
+    </div>
+    <div class="vocab-box">
+      <div class="vocab-title">📝 語句・表現</div>
+      <div class="vocab-item"><span class="vocab-en">category</span> — 部類、カテゴリー</div>
+      <div class="vocab-item"><span class="vocab-en">entirely</span> — まったく、完全に</div>
+      <div class="vocab-item"><span class="vocab-en">a thousand times</span> — 千回；何度も</div>
+    </div>
+    <div class="idiom-box">
+      <div class="idiom-title">🔑 重要熟語</div>
+      <div class="idiom-item"><span class="vocab-en">take the initiative in ~</span> — 〜を率先して行う</div>
+      <div class="idiom-item"><span class="vocab-en">belong to ~</span> — 〜に属する</div>
+      <div class="idiom-item"><span class="vocab-en">live a life</span> — 〜な生活を送る</div>
+      <div class="idiom-item"><span class="vocab-en">be up to ~</span> — 〜次第である</div>
+    </div>
+    <div class="grammar-box">
+      <div class="grammar-title">📖 文法ポイント</div>
+      <div class="grammar-item"><strong>It is better to experience something once than to hear about it a thousand times.</strong><br>「百聞は一見に如かず」に対応することわざ。to不定詞の比較構文（better to A than to B）。</div>
+    </div>
+    <div class="check-q">
+      <div class="check-q-title">🤔 内容確認</div>
+      筆者が最後に言いたいことは何ですか？
+      <details><summary>答えを見る</summary><p>リスクを取るかどうかはあなた次第。実際に体験することの大切さ（百聞は一見に如かず）。</p></details>
+    </div>
+  </div>
+
+</div>
+
+<!-- STEP 3 Quiz -->
+<div class="step-content" id="step3">
+  <div class="quiz-header">
+    <h2>📝 内容確認クイズ</h2>
+    <p>本文の内容について答えよう（全5問）</p>
+  </div>
+
+  <div class="quiz-card" id="q1">
+    <div class="quiz-q"><span class="quiz-num">Q1.</span> リスクを取る人が危険な行動を好む理由として本文に述べられているものは？</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q1',false)">① お金のため</button>
+      <button class="opt-btn" onclick="answer(this,'q1',true)">② 他の人よりも多くの刺激を必要とするため</button>
+      <button class="opt-btn" onclick="answer(this,'q1',false)">③ 有名になりたいため</button>
+      <button class="opt-btn" onclick="answer(this,'q1',false)">④ 友人に勧められたため</button>
+    </div>
+    <div class="feedback" id="q1-feedback"></div>
+  </div>
+
+  <div class="quiz-card" id="q2">
+    <div class="quiz-q"><span class="quiz-num">Q2.</span> 最近の研究が示す、10代のリスク行動に最も影響する要因は？</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q2',false)">① 年齢</button>
+      <button class="opt-btn" onclick="answer(this,'q2',false)">② 遺伝</button>
+      <button class="opt-btn" onclick="answer(this,'q2',false)">③ 生まれつきの性格</button>
+      <button class="opt-btn" onclick="answer(this,'q2',true)">④ 危険な活動をする友人との交友関係</button>
+    </div>
+    <div class="feedback" id="q2-feedback"></div>
+  </div>
+
+  <div class="quiz-card" id="q3">
+    <div class="quiz-q"><span class="quiz-num">Q3.</span> ロシアのアメリカ企業が提供するサービスは何ですか？</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q3',false)">① スカイダイビング体験</button>
+      <button class="opt-btn" onclick="answer(this,'q3',true)">② MiG戦闘機フライト</button>
+      <button class="opt-btn" onclick="answer(this,'q3',false)">③ 宇宙旅行</button>
+      <button class="opt-btn" onclick="answer(this,'q3',false)">④ バンジージャンプ</button>
+    </div>
+    <div class="feedback" id="q3-feedback"></div>
+  </div>
+
+  <div class="quiz-card" id="q4">
+    <div class="quiz-q"><span class="quiz-num">Q4.</span> MiG戦闘機の飛行速度として本文に述べられているものは？</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q4',false)">① 時速800キロメートル以上</button>
+      <button class="opt-btn" onclick="answer(this,'q4',false)">② 時速1,000キロメートル以上</button>
+      <button class="opt-btn" onclick="answer(this,'q4',true)">③ 時速1,600キロメートル以上</button>
+      <button class="opt-btn" onclick="answer(this,'q4',false)">④ 時速2,000キロメートル以上</button>
+    </div>
+    <div class="feedback" id="q4-feedback"></div>
+  </div>
+
+  <div class="quiz-card" id="q5">
+    <div class="quiz-q"><span class="quiz-num">Q5.</span> 第4段落で筆者が伝えたいことは何ですか？</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(this,'q5',false)">① 危険なことはしてはいけない</button>
+      <button class="opt-btn" onclick="answer(this,'q5',false)">② リスクを取る人は少数派だ</button>
+      <button class="opt-btn" onclick="answer(this,'q5',true)">③ リスクを取るかどうかは自分次第で、体験することに価値がある</button>
+      <button class="opt-btn" onclick="answer(this,'q5',false)">④ 誰もが毎日大きなリスクを取っている</button>
+    </div>
+    <div class="feedback" id="q5-feedback"></div>
+  </div>
+
+  <div class="quiz-result" id="quiz-result">
+    <div class="result-score" id="result-score"></div>
+    <div class="result-msg" id="result-msg"></div>
+    <button class="retry-btn" onclick="retryQuiz()">もう一度挑戦する</button>
+  </div>
+</div>
+
+<!-- STEP 4 Flashcards -->
+<div class="step-content" id="step4">
+  <div class="fc-header">
+    <h2>🃏 熟語フラッシュカード</h2>
+    <p>カードをタップして意味を確認しよう</p>
+  </div>
+  <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-progress" style="width:0%"></div></div>
+  <div class="fc-counter" id="fc-counter">1 / 10</div>
+
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face card-front">
+        <div class="card-label">IDIOM / PHRASE</div>
+        <div class="card-main" id="card-en"></div>
+        <div class="card-hint">タップして意味を見る</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">意味</div>
+        <div class="card-main" id="card-ja"></div>
+        <div class="card-sub" id="card-ex"></div>
+      </div>
+    </div>
+  </div>
+  <div class="placeholder"></div>
+
+  <div class="fc-btns">
+    <button class="fc-btn wrong" onclick="markCard(false)">✗ もう一度</button>
+    <button class="fc-btn correct" onclick="markCard(true)">✓ 覚えた！</button>
+  </div>
+  <button class="fc-shuffle" onclick="shuffleCards()">🔀 シャッフル</button>
+
+  <div class="fc-complete" id="fc-complete">
+    <h3>🎉 完了！</h3>
+    <p id="fc-complete-msg"></p>
+    <button class="fc-restart" onclick="restartCards()">もう一度</button>
+  </div>
+</div>
+
+<script>
+function showStep(n) {
+  document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  document.querySelectorAll('.step-btn')[n-1].classList.add('active');
+}
+
+let quizScore = 0, quizAnswered = 0;
+const totalQ = 5;
+
+function answer(btn, qid, correct) {
+  const card = document.getElementById(qid);
+  const btns = card.querySelectorAll('.opt-btn');
+  const feedback = document.getElementById(qid + '-feedback');
+  btns.forEach(b => b.classList.add('disabled'));
+  if (correct) {
+    btn.classList.add('correct');
+    feedback.textContent = '✅ 正解！';
+    feedback.className = 'feedback correct';
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    feedback.textContent = '❌ 不正解。正しい答えを確認しよう。';
+    feedback.className = 'feedback wrong';
+    btns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+  }
+  quizAnswered++;
+  if (quizAnswered === totalQ) {
+    setTimeout(() => {
+      const result = document.getElementById('quiz-result');
+      result.style.display = 'block';
+      document.getElementById('result-score').textContent = quizScore + ' / ' + totalQ;
+      const msgs = ['もう一度復習しよう！', 'もう少し！', 'いい調子！', 'よくできました！', '満点！素晴らしい！'];
+      document.getElementById('result-msg').textContent = msgs[quizScore] || msgs[4];
+      result.scrollIntoView({behavior:'smooth'});
+    }, 600);
+  }
+}
+
+function retryQuiz() {
+  quizScore = 0; quizAnswered = 0;
+  document.getElementById('quiz-result').style.display = 'none';
+  ['q1','q2','q3','q4','q5'].forEach(qid => {
+    document.getElementById(qid).querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct','wrong','disabled'));
+    const fb = document.getElementById(qid + '-feedback');
+    fb.className = 'feedback'; fb.textContent = '';
+  });
+  window.scrollTo({top: document.getElementById('step3').offsetTop - 60, behavior:'smooth'});
+}
+
+const idioms = [
+  { en: 'do nothing but ~', ja: '〜するばかりだ', ex: 'The actions do nothing but increase danger.' },
+  { en: 'in exchange for ~', ja: '〜と引き換えに', ex: 'In exchange for excitement, they risk their lives.' },
+  { en: 'feel for ~', ja: '〜に同情する', ex: 'Most of us will feel for the victims.' },
+  { en: 'insist on ~', ja: '〜にこだわる；〜を主張する', ex: 'Risk-takers insist on high-risk behavior.' },
+  { en: 'in principle', ja: '原則として；理論上は', ex: 'In principle, age and genetics influence risk-taking.' },
+  { en: 'get away with ~', ja: '〜をうまくやり過ごす', ex: 'Young people think they can get away with risky behavior.' },
+  { en: 'look into ~', ja: '〜を調査する', ex: 'Recent studies looked into this area.' },
+  { en: 'be opposed to ~', ja: '〜に反している', ex: 'The findings are opposed to the belief.' },
+  { en: 'keep company with ~', ja: '〜と付き合う', ex: 'Teenagers keep company with risk-taking friends.' },
+  { en: 'bring oneself to ~', ja: '〜する気になる', ex: 'Not many can bring themselves to experience it.' },
+  { en: 'catch sight of ~', ja: '〜が目に入る；〜を見かける', ex: 'He caught sight of space.' },
+  { en: 'take the initiative in ~', ja: '〜を率先して行う', ex: 'People who take the initiative in dangerous things.' },
+  { en: 'belong to ~', ja: '〜に属する', ex: 'Which category do you belong to?' },
+  { en: 'be up to ~', ja: '〜次第である', ex: 'It is entirely up to you.' },
+];
+
+let cards = [...idioms];
+let currentIdx = 0, correctCount = 0;
+
+function renderCard() {
+  const card = cards[currentIdx];
+  document.getElementById('card-en').textContent = card.en;
+  document.getElementById('card-ja').textContent = card.ja;
+  document.getElementById('card-ex').textContent = card.ex;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fc-counter').textContent = (currentIdx + 1) + ' / ' + cards.length;
+  document.getElementById('fc-progress').style.width = (currentIdx / cards.length * 100) + '%';
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+
+function markCard(correct) {
+  if (correct) correctCount++;
+  currentIdx++;
+  if (currentIdx >= cards.length) {
+    document.getElementById('fc-progress').style.width = '100%';
+    document.getElementById('fc-complete').style.display = 'block';
+    document.getElementById('fc-complete-msg').textContent =
+      cards.length + '枚中' + correctCount + '枚覚えました！' + (correctCount === cards.length ? '🎉 パーフェクト！' : 'もう一度挑戦してみよう！');
+  } else { renderCard(); }
+}
+
+function shuffleCards() {
+  cards = [...idioms].sort(() => Math.random() - 0.5);
+  currentIdx = 0; correctCount = 0;
+  document.getElementById('fc-complete').style.display = 'none';
+  renderCard();
+}
+
+function restartCards() {
+  cards = [...idioms];
+  currentIdx = 0; correctCount = 0;
+  document.getElementById('fc-complete').style.display = 'none';
+  renderCard();
+}
+
+renderCard();
+</script>
+</body>
+</html>
